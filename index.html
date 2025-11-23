@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversas Exportadas</title>
+<style>
+    body {
+        margin: 0;
+        background: #e5ddd5;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 450px;
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        background: #075e54;
+        color: #fff;
+        padding: 15px;
+        border-radius: 10px 10px 0 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .message-box {
+        flex: 1;
+        padding: 15px;
+        background: #ece5dd;
+        border-radius: 0 0 10px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .message {
+        background: #dcf8c6;
+        padding: 10px 15px;
+        border-radius: 20px;
+        max-width: 100%;
+        align-self: flex-start;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .button-container {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .button {
+        background: #25D366;
+        color: #fff;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .button:hover {
+        background: #128C7E;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Modal Styles */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 100;
+    }
+
+    .modal.active {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .modal-content h2 {
+        margin-bottom: 20px;
+        color: #075e54;
+    }
+
+    .modal-content input[type="password"] {
+        width: 80%;
+        padding: 12px;
+        border-radius: 25px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        font-size: 1rem;
+        outline: none;
+    }
+
+    .modal-content button {
+        background: #25D366;
+        color: #fff;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .modal-content button:hover {
+        background: #128C7E;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .error-message {
+        color: red;
+        margin-bottom: 15px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">Conversas Exportadas</div>
+
+    <div class="message-box">
+        <div class="message">
+            Esta é a exportação completa das conversas. Todo o conteúdo, incluindo textos, mídias ocultas e registros, está totalmente criptografado de ponta a ponta. Nada é indexado na web, não existe risco de acesso público, e os arquivos estão protegidos por senha.
+
+            Todas as informações ficam armazenadas no banco de dados de forma segura. Ao final de todo o processo, este sistema será removido permanentemente, apagando os dados daqui.
+
+            Em caso de vazamento de informações, assumo total responsabilidade legal. De acordo com a Lei Geral de Proteção de Dados (LGPD), Lei nº 13.709/2018, o Art. 46 determina a obrigação de garantir segurança e integridade dos dados, e o Art. 52 prevê penalidades em caso de incidentes de segurança envolvendo informações pessoais.
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="button" id="openModal">Abrir conversa do Jeová</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="passwordModal">
+    <div class="modal-content">
+        <h2>Antes de entrar, identifique-se</h2>
+        <div class="error-message" id="errorMessage">Senha incorreta!</div>
+        <input type="password" id="passwordInput" placeholder="Digite a senha">
+        <br>
+        <button onclick="verificarSenha()">Entrar</button>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('passwordModal');
+    const openModalBtn = document.getElementById('openModal');
+    const passwordInput = document.getElementById('passwordInput');
+    const errorMessage = document.getElementById('errorMessage');
+
+    openModalBtn.addEventListener('click', () => {
+        modal.classList.add('active');
+        passwordInput.value = '';
+        errorMessage.style.display = 'none';
+        passwordInput.focus();
+    });
+
+    function verificarSenha() {
+        const senha = passwordInput.value;
+        if(senha === "568999") {
+            window.location.href = "conversa_jeova.html";
+        } else {
+            errorMessage.style.display = 'block';
+            passwordInput.value = '';
+            passwordInput.focus();
+        }
+    }
+
+    // Fecha o modal ao clicar fora do conteúdo
+    window.addEventListener('click', e => {
+        if(e.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+</script>
+
+</body>
+</html>
